@@ -7,117 +7,153 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="top-banner">
+    <div class="top-banner-left">
+      <img src="image/logo.png" alt="RepairingMaster">
+    </div>
+    <div class="top-banner-right">
+      <img src="image/device-repair.png" alt="Device repair services">
+    </div>
+  </div>
   <section class="login-screen" id="loginScreen">
-    <div class="login-hero">
-      <div class="brand large">
-        <img class="brand-logo" src="logo.png" alt="RepairingMaster logo">
+    <div class="login-left">
+      <div class="brand">
+        <img class="brand-logo" src="image/logo.png" alt="RepairingMaster logo">
         <div>
           <strong>RepairingMaster</strong>
           <span>India electronics service platform</span>
         </div>
       </div>
-      <h1>Choose your access</h1>
-      <p>Customers can book repairs and shop directly. Organization roles must apply first so RepairingMaster can assign access by city and service area.</p>
+      <form id="unifiedLoginForm">
+        <label>
+          Name
+          <input id="loginName" value="Priya Sharma" placeholder="Full name">
+        </label>
+        <label>
+          I am a
+          <select id="loginRole">
+            <option value="customer">Customer</option>
+            <option value="marketplace">Marketplace Buyer</option>
+            <option value="technician">Technician</option>
+            <option value="repairmaster">RepairMaster</option>
+            <option value="coordinator">Coordinator</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <label>
+          Email
+          <input id="loginEmail" value="customer@repairingmaster.in" placeholder="Email address">
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" value="Mumbai@123" placeholder="Password">
+        </label>
+        <button class="primary-action full" type="submit">Sign In</button>
+      </form>
+
+      <div class="apply-links">
+        <span class="eyebrow">Apply for a role</span>
+        <div class="apply-grid">
+          <form data-employee-role="technician">
+            <input placeholder="Full name" value="Ravi Kumar">
+            <select>
+              <option>Mumbai West</option>
+              <option>Bengaluru Central</option>
+              <option>Delhi NCR</option>
+              <option>Pune</option>
+            </select>
+            <button type="submit">Apply Tech</button>
+          </form>
+          <form data-employee-role="repairmaster">
+            <input placeholder="Store name" value="FixHub Andheri">
+            <select>
+              <option>Mumbai West</option>
+              <option>Bengaluru Central</option>
+              <option>Delhi NCR</option>
+              <option>Hyderabad</option>
+            </select>
+            <button type="submit">Apply RM</button>
+          </form>
+          <form data-employee-role="coordinator">
+            <input placeholder="Full name" value="Ananya Rao">
+            <select>
+              <option>Mumbai West</option>
+              <option>Bengaluru Central</option>
+              <option>Delhi NCR</option>
+              <option>Chennai</option>
+            </select>
+            <button type="submit">Apply Coord</button>
+          </form>
+          <form data-employee-role="admin">
+            <input placeholder="Full name" value="Operations Manager">
+            <select>
+              <option>All India</option>
+              <option>Mumbai Region</option>
+              <option>South India</option>
+              <option>North India</option>
+            </select>
+            <button type="submit">Apply Admin</button>
+          </form>
+        </div>
+      </div>
     </div>
 
-    <div class="portal-grid" aria-label="Login portals">
-      <form class="portal-card" data-portal="service">
-        <span class="portal-icon">S</span>
-        <h2>Customer Service</h2>
-        <p>Book repair pickup, track status, approve quotations, and view service history.</p>
-        <input value="customer@repairingmaster.in" aria-label="Customer email">
-        <input value="Mumbai@123" type="password" aria-label="Customer password">
-        <button class="primary-action full" type="submit">Continue as Customer</button>
-      </form>
+    <div class="login-right">
+      <div class="service-showcase">
+        <div class="showcase-card">
+          <div class="showcase-icon">
+            <img class="brand-logo" src="image/technician-scooty.png" alt="Doorstep pickup">
+          </div>
+          <div>
+            <h3>Doorstep Pickup</h3>
+            <p>Schedule a free pickup from your home. Our technician arrives at your doorstep, collects the device, and provides a secure OTP handover.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-icon">
+            <img class="brand-logo" src="image/workshop.png" alt="Expert repair">
+          </div>
+          <div>
+            <h3>Expert Repair & Drop</h3>
+            <p>RepairMaster certified technicians repair your device at our labs. We deliver the repaired device back to your doorstep with quality check.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-icon">
+            <img class="brand-logo" src="image/technician-device-1.png" alt="Refurbished devices">
+          </div>
+          <div>
+            <h3>Certified Refurbished</h3>
+            <p>Shop grade-tested refurbished devices with warranty. Each device passes a 72-point quality check before listing.</p>
+          </div>
+        </div>
+      </div>
 
-      <form class="portal-card" data-portal="marketplace">
-        <span class="portal-icon">M</span>
-        <h2>Device on sell</h2>
-        <p>Shop certified refurbished devices with warranty and trade-in options.</p>
-        <input value="buyer@repairingmaster.in" aria-label="Device on sell email">
-        <input value="India@123" type="password" aria-label="Device on sell password">
-        <button class="primary-action full" type="submit">Open Device on sell</button>
-      </form>
-
-      <form class="portal-card employee-card" data-employee-role="technician">
-        <span class="portal-icon">T</span>
-        <h2>Apply as Technician</h2>
-        <p>Pickup and delivery agents apply first. Admin assigns city, zone, and portal access.</p>
-        <input placeholder="Full name" value="Ravi Kumar" aria-label="Technician applicant name">
-        <select aria-label="Technician location">
-          <option>Mumbai West</option>
-          <option>Bengaluru Central</option>
-          <option>Delhi NCR</option>
-          <option>Pune</option>
-        </select>
-        <button class="primary-action full" type="submit">Submit Application</button>
-      </form>
-
-      <form class="portal-card employee-card" data-employee-role="repairmaster">
-        <span class="portal-icon">R</span>
-        <h2>Apply as RepairMaster</h2>
-        <p>Repair partners apply with service area. Approved partners receive repair and Device on sell listing access.</p>
-        <input placeholder="Store or technician name" value="FixHub Andheri" aria-label="RepairMaster applicant name">
-        <select aria-label="RepairMaster location">
-          <option>Mumbai West</option>
-          <option>Bengaluru Central</option>
-          <option>Delhi NCR</option>
-          <option>Hyderabad</option>
-        </select>
-        <button class="primary-action full" type="submit">Submit Application</button>
-      </form>
-
-      <form class="portal-card employee-card" data-employee-role="coordinator">
-        <span class="portal-icon">C</span>
-        <h2>Apply as Coordinator</h2>
-        <p>Operations employees apply by city. Admin assigns request queue and escalation permissions.</p>
-        <input placeholder="Full name" value="Ananya Rao" aria-label="Coordinator applicant name">
-        <select aria-label="Coordinator location">
-          <option>Mumbai West</option>
-          <option>Bengaluru Central</option>
-          <option>Delhi NCR</option>
-          <option>Chennai</option>
-        </select>
-        <button class="primary-action full" type="submit">Submit Application</button>
-      </form>
-
-      <form class="portal-card employee-card" data-employee-role="admin">
-        <span class="portal-icon">A</span>
-        <h2>Apply for Admin Access</h2>
-        <p>Admin access is issued only after organization approval and location responsibility assignment.</p>
-        <input placeholder="Full name" value="Operations Manager" aria-label="Admin applicant name">
-        <select aria-label="Admin location">
-          <option>All India</option>
-          <option>Mumbai Region</option>
-          <option>South India</option>
-          <option>North India</option>
-        </select>
-        <button class="primary-action full" type="submit">Submit Application</button>
-      </form>
-
-      <form class="portal-card" id="staffLoginForm">
-        <span class="portal-icon">L</span>
-        <h2>Approved Employee Login</h2>
-        <p>Use after RepairingMaster approves the application and assigns role access by location.</p>
-        <select id="staffRole" aria-label="Approved employee role">
-          <option value="technician">Technician - Mumbai West</option>
-          <option value="repairmaster">RepairMaster - Mumbai West</option>
-          <option value="coordinator">Coordinator - Mumbai West</option>
-          <option value="admin">Admin - All India</option>
-        </select>
-        <input value="employee@repairingmaster.in" aria-label="Employee email">
-        <button class="primary-action full" type="submit">Login to Assigned Role</button>
-      </form>
+      <div class="hot-deals-section">
+        <div class="section-title">
+          <p class="eyebrow">Hot deals</p>
+          <h2>Top deals from marketplace</h2>
+        </div>
+        <div class="hot-deals-grid" id="hotDealsGrid"></div>
+      </div>
     </div>
   </section>
 
   <div class="app-shell hidden" id="appShell">
     <aside class="sidebar">
       <div class="brand">
-        <img class="brand-logo" src="logo.png" alt="RepairingMaster logo">
+        <img class="brand-logo" src="image/logo.png" alt="RepairingMaster logo">
         <div>
           <strong>RepairingMaster</strong>
           <span>India electronics service platform</span>
+        </div>
+      </div>
+
+      <div class="user-badge" id="userBadge">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-info">
+          <strong id="userName">User</strong>
+          <span id="userRoleBadge">Role</span>
         </div>
       </div>
 
@@ -125,7 +161,7 @@
         <label class="nav-select-label">
           Service operation
           <select id="operationSelect">
-            <option value="customer">Customer Service</option>
+            <option value="customer">Customer Login</option>
             <option value="coordinator">Coordinator Desk</option>
             <option value="technician">Technician Jobs</option>
             <option value="repairmaster">RepairMaster Bench</option>
@@ -139,6 +175,10 @@
         <span class="panel-label">Current Ticket</span>
         <strong id="activeRequestLabel">RM-1024</strong>
         <p id="activeRequestMeta">iPhone 14 Pro - Screen damage</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-logout" id="sidebarLogoutBtn">Logout</button>
       </div>
     </aside>
 
@@ -165,21 +205,41 @@
 
       <section class="view active" id="customer">
         <div class="split-layout">
-          <form class="request-form" id="serviceForm">
-            <div class="section-title">
-              <p class="eyebrow">New request</p>
-              <h2>Book a repair pickup</h2>
-            </div>
-            <label>
-              Device brand
-              <select id="brandInput">
-                <option>Apple</option>
-                <option>Samsung</option>
-                <option>Google</option>
-                <option>OnePlus</option>
-                <option>Xiaomi</option>
-              </select>
-            </label>
+            <form class="request-form" id="serviceForm" novalidate>
+              <div class="section-title">
+                <p class="eyebrow">New request</p>
+                <h2>Book a repair pickup</h2>
+              </div>
+              <label>
+                Your name
+                <input id="nameInput" value="Priya Sharma" placeholder="Full name" required>
+              </label>
+              <label>
+                Device type
+                <select id="deviceType">
+                  <option>Smartphone</option>
+                  <option>TV</option>
+                  <option>Smartwatch</option>
+                  <option>LED / Monitor</option>
+                  <option>Solar Panel</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>
+                Device brand
+                <select id="brandInput">
+                  <option>Apple</option>
+                  <option>Samsung</option>
+                  <option>Google</option>
+                  <option>OnePlus</option>
+                  <option>Xiaomi</option>
+                  <option>Vivo</option>
+                  <option>Oppo</option>
+                  <option>Redmi</option>
+                  <option>Realme</option>
+                  <option>Other</option>
+                </select>
+              </label>
             <label>
               Model
               <input id="modelInput" value="iPhone 14 Pro" placeholder="Device model">
@@ -187,11 +247,16 @@
             <label>
               Problem
               <select id="issueInput">
-                <option>Screen damage</option>
-                <option>Battery issue</option>
+                <option>Screen / Display issue</option>
+                <option>Battery / Power issue</option>
                 <option>Charging port fault</option>
-                <option>Water damage</option>
+                <option>Water / Weather damage</option>
                 <option>Speaker or microphone issue</option>
+                <option>Motherboard / Circuit issue</option>
+                <option>Connectivity issue</option>
+                <option>Physical damage</option>
+                <option>Software issue</option>
+                <option>Other issue</option>
               </select>
             </label>
             <label>
@@ -221,13 +286,66 @@
               </div>
             </div>
 
+            <div id="requirementsSection" class="requirements-form" style="display:none">
+              <p class="eyebrow">Customisation</p>
+              <h3>Back cover &amp; glass requirements</h3>
+              <label>
+                Back cover preference
+                <select id="backCoverInput">
+                  <option value="">Select...</option>
+                  <option>Matte Black</option>
+                  <option>Midnight Blue</option>
+                  <option>Clear Transparent</option>
+                  <option>Carbon Fibre</option>
+                  <option>Glossy White</option>
+                  <option>No change needed</option>
+                </select>
+              </label>
+              <label>
+                Glass type
+                <select id="glassInput">
+                  <option value="">Select...</option>
+                  <option>Tempered Glass</option>
+                  <option>Standard Glass</option>
+                  <option>Anti-Glare</option>
+                  <option>Privacy Guard</option>
+                  <option>No change needed</option>
+                </select>
+              </label>
+              <button class="primary-action full" id="saveRequirements">Save Requirements</button>
+            </div>
+
             <div class="quote-box">
               <div>
                 <p class="eyebrow">Quotation</p>
-                <h3 id="quoteStatus">Waiting for customer approval</h3>
+                <h3 id="quoteStatus">Waiting for quotation</h3>
+                <div id="quoteItemsList" class="quote-items"></div>
               </div>
-              <strong id="quoteAmount">INR 7,999</strong>
+              <strong id="quoteAmount">INR 0</strong>
               <button id="approveQuote">Approve</button>
+            </div>
+
+            <div class="condition-upload" id="conditionSection">
+              <p class="eyebrow">Device condition</p>
+              <h3>Upload photos before pickup</h3>
+              <p class="condition-hint">Show the current condition of your device for verification.</p>
+              <div class="condition-input-row">
+                <input id="conditionInput" type="file" accept="image/*" multiple>
+                <button id="uploadConditionBtn">Upload</button>
+              </div>
+              <div class="condition-previews" id="conditionPreviews"></div>
+            </div>
+
+            <div id="invoiceSection" class="invoice-box" style="display:none">
+              <p class="eyebrow">Payment</p>
+              <h3>Invoice</h3>
+              <p>Your service invoice is ready. Choose a payment method to proceed with the repair.</p>
+              <div class="invoice-amount"><strong id="invoiceAmount">INR 7,999</strong></div>
+              <div class="payment-options">
+                <button class="primary-action" id="payOnlineBtn">Pay Online</button>
+                <button class="secondary-action" id="payCodBtn">Cash on Delivery</button>
+              </div>
+              <p id="paymentConfirmation" style="display:none;color:var(--green);font-weight:700"></p>
             </div>
 
             <div class="timeline" id="customerTimeline"></div>
@@ -238,9 +356,9 @@
       <section class="view" id="coordinator">
         <div class="metric-grid">
           <article><span>Open Tickets</span><strong id="openTickets">8</strong></article>
-          <article><span>Avg Repair Time</span><strong>31h</strong></article>
+          <article><span>Avg Repair Time</span><strong id="avgRepairTime">31h</strong></article>
           <article><span>Revenue</span><strong id="revenueMetric">INR 4,82,000</strong></article>
-          <article><span>Customer Rating</span><strong>4.8</strong></article>
+          <article><span>Customer Rating</span><strong id="customerRating">4.8</strong></article>
         </div>
         <div class="operations-grid">
           <div class="table-card wide">
@@ -275,7 +393,43 @@
               Delivery window
               <input id="deliveryWindow" value="Today, 7:00 PM - 9:00 PM">
             </label>
+            <label>
+              Minimum service fee (INR)
+              <input id="minServiceFeeInput" type="number" min="0" value="150">
+            </label>
+            <label>
+              Tax / GST (%)
+              <input id="taxPercentInput" type="number" min="0" max="100" value="18">
+            </label>
+            <label>
+              Service charge (%)
+              <input id="serviceChargeInput" type="number" min="0" max="100" value="10">
+            </label>
             <button class="primary-action full" id="saveAssignments">Save Assignments</button>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-top:24px">
+          <p class="eyebrow">Marketplace dispatch</p>
+          <h2>Device delivery orders</h2>
+        </div>
+        <div class="order-dispatch" id="orderDispatch">
+          <div class="order-list" id="orderList"></div>
+          <div class="order-assign" id="orderAssignPanel">
+            <p class="eyebrow">Assign delivery</p>
+            <label>
+              Delivery technician
+              <select id="deliveryTech">
+                <option>Ravi - Mumbai West</option>
+                <option>Arjun - Bengaluru Central</option>
+                <option>Imran - Delhi NCR</option>
+              </select>
+            </label>
+            <label>
+              Delivery address
+              <input id="deliveryAddress" placeholder="Customer delivery address">
+            </label>
+            <button class="primary-action full" id="assignDelivery">Assign Technician</button>
           </div>
         </div>
       </section>
@@ -292,13 +446,19 @@
           <div class="job-card">
             <p class="eyebrow">Assigned job</p>
             <h2 id="techJobTitle">Pickup RM-1024</h2>
-            <p id="techJobMeta">Customer OTP required before device collection.</p>
+            <p id="techJobDesc">Customer OTP required before device collection.</p>
+            <p id="techJobMeta"></p>
+            <div class="condition-previews" id="techConditionPreviews"></div>
             <div class="otp-row">
               <input id="otpInput" maxlength="4" value="4821" aria-label="OTP code">
               <button id="verifyOtp">Verify OTP</button>
             </div>
             <div class="checklist" id="techChecklist"></div>
           </div>
+        </div>
+        <div class="tech-deliveries" id="techDeliveries">
+          <p class="eyebrow" style="margin-top:18px">Marketplace deliveries</p>
+          <div id="techDeliveryList"></div>
         </div>
       </section>
 
@@ -308,11 +468,19 @@
             <p class="eyebrow">Diagnosis</p>
             <h2>Repair bench</h2>
             <textarea id="diagnosisText">OLED display cracked. Touch response works. Battery health 86%. No liquid damage markers visible.</textarea>
-            <div class="parts-grid">
-              <label><input type="checkbox" checked data-cost="6499"> Display Replacement - INR 6,499</label>
-              <label><input type="checkbox" checked data-cost="1299"> Labor - INR 1,299</label>
-              <label><input type="checkbox" data-cost="2299"> Battery Replacement - INR 2,299</label>
-              <label><input type="checkbox" data-cost="1799"> Charging Port - INR 1,799</label>
+            <div class="parts-grid" id="partsGrid"></div>
+            <div class="parts-controls">
+              <div class="fee-row">
+                <label>Base inspection fee (INR)
+                  <input id="baseFeeInput" type="number" min="0" value="499">
+                </label>
+              </div>
+              <div class="add-part-row">
+                <input id="newPartName" placeholder="New part name">
+                <input id="newPartCost" type="number" min="0" placeholder="Price">
+                <input id="newPartStock" type="number" min="0" placeholder="Stock">
+                <button id="addPartBtn">Add</button>
+              </div>
             </div>
             <button class="primary-action full" id="sendQuote">Send Quotation</button>
           </div>
@@ -322,6 +490,11 @@
               <h2>Parts availability</h2>
             </div>
             <div id="inventoryList"></div>
+            <div class="section-title" style="margin-top:18px">
+              <p class="eyebrow">Sales</p>
+              <h2>Sold device notifications</h2>
+            </div>
+            <div id="soldNotification"></div>
           </div>
           <form class="market-upload-card" id="marketUploadForm">
             <div class="section-title">
@@ -342,7 +515,11 @@
               </select>
             </label>
             <label>
-              Sale price
+              Device images (multiple)
+              <input id="listingImage" type="file" accept="image/*" multiple>
+            </label>
+            <label>
+              Sale price (your payout)
               <input id="listingPrice" type="number" value="36999">
             </label>
             <label>
@@ -355,20 +532,51 @@
               </select>
             </label>
             <div class="commission-preview">
-              <span>Owner commission at 10%</span>
-              <strong id="listingCommission">INR 3,700</strong>
+              <span>Customer pays (incl. 10% service fee)</span>
+              <strong id="listingCommission">INR 40,699</strong>
             </div>
             <button class="primary-action full" type="submit">Upload to Device on sell</button>
+          </form>
+        </div>
+        <div class="custom-back-card">
+          <div class="section-title">
+            <p class="eyebrow">Custom service</p>
+            <h2>Customize Back Cover</h2>
+          </div>
+          <form id="backCoverForm">
+            <label>
+              Device model
+              <input id="bcModel" value="iPhone 14 Pro" placeholder="Device model">
+            </label>
+            <label>
+              Design / Color
+              <select id="bcDesign">
+                <option>Matte Black</option>
+                <option>Glossy White</option>
+                <option>Carbon Fiber</option>
+                <option>Transparent</option>
+                <option>Custom Print</option>
+              </select>
+            </label>
+            <label>
+              Customer name
+              <input id="bcCustomer" value="Priya Sharma" placeholder="Customer name">
+            </label>
+            <div class="commission-preview">
+              <span>Service price</span>
+              <strong>INR 499</strong>
+            </div>
+            <button class="primary-action full" type="submit">Create Back Cover Order</button>
           </form>
         </div>
       </section>
 
       <section class="view" id="admin">
         <div class="metric-grid admin-metrics">
-          <article><span>Platform Commission</span><strong>INR 96,400</strong></article>
-          <article><span>Partner Subscriptions</span><strong>INR 1,20,000</strong></article>
-          <article><span>Pickup Fees</span><strong>INR 31,000</strong></article>
-          <article><span>Escalations</span><strong>2</strong></article>
+          <article><span>Platform Commission</span><strong id="platformCommission">INR 96,400</strong></article>
+
+
+          <article><span>Escalations</span><strong id="escalations">2</strong></article>
         </div>
         <div class="admin-grid">
           <div class="chart-panel">
@@ -384,15 +592,18 @@
               <h2>RepairMaster performance</h2>
             </div>
             <div id="vendorList"></div>
-          </div>
-          <div class="vendor-panel">
-            <div class="section-title">
+            <div class="section-title" style="margin-top:18px">
               <p class="eyebrow">Employee applications</p>
               <h2>Role requests by location</h2>
             </div>
             <div id="applicationList"></div>
           </div>
         </div>
+        <div class="section-title" style="margin-top:24px">
+          <p class="eyebrow">Field ops</p>
+          <h2>Technician performance</h2>
+        </div>
+        <div id="techPerformanceList"></div>
       </section>
 
       <section class="view" id="marketplace">
@@ -400,6 +611,7 @@
           <div>
             <p class="eyebrow">Device on sell</p>
             <h2>Certified devices with warranty</h2>
+            <p class="market-subtitle">All prices include platform service fee. No hidden charges.</p>
           </div>
           <div class="segmented" role="group" aria-label="Device on sell filter">
             <button class="active" data-grade="All">All</button>
